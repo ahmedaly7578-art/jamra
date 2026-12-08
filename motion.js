@@ -33,20 +33,25 @@
     var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), node = null, found = null;
     while ((node = walk.nextNode())) { if (/[٠-٩]/.test(node.nodeValue)) { found = node; break; } }
     if (!found) { return; }
-    var txt = found.nodeValue, m = txt.match(/[٠-٩]+/);
+    var txt = found.nodeValue, m = txt.match(/[٠-٩]+|[0-9]+/);
     if (!m) { return; }
-    var val = 0, k;
-    for (k = 0; k < m[0].length; k++) { val = val * 10 + AR.indexOf(m[0].charAt(k)); }
+    var raw = m[0], arabic = /[٠-٩]/.test(raw), val = 0, k;
+    if (arabic) {
+      for (k = 0; k < raw.length; k++) { val = val * 10 + AR.indexOf(raw.charAt(k)); }
+    } else {
+      val = parseInt(raw, 10);
+    }
     if (!val) { return; }
-    var pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
+    var pre = txt.slice(0, m.index), post = txt.slice(m.index + raw.length);
     var dur = 950, t0 = null;
+    function out(n) { return arabic ? ar(n) : String(n); }
     function frame(ts) {
       if (!t0) { t0 = ts; }
       var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      found.nodeValue = pre + ar(Math.round(val * e)) + post;
+      found.nodeValue = pre + out(Math.round(val * e)) + post;
       if (p < 1) { requestAnimationFrame(frame); }
     }
-    found.nodeValue = pre + ar(0) + post;
+    found.nodeValue = pre + out(0) + post;
     requestAnimationFrame(frame);
   }
   var nums = [].slice.call(document.querySelectorAll('.stat .n,.case .metric .big,.case-detail .kpis .n'));
