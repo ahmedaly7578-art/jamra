@@ -141,3 +141,33 @@
     sparks = { measure: measure };
   }
 })();
+
+/* mobile menu */
+(function () {
+  var burger = document.querySelector('.burger');
+  var nav = document.querySelector('.nav');
+  var body = document.body;
+  if (!burger || !nav) { return; }
+  function set(open) {
+    body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  burger.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    set(!body.classList.contains('menu-open'));
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { set(false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('menu-open')) { set(false); }
+  });
+  document.addEventListener('click', function (e) {
+    if (body.classList.contains('menu-open') && !e.target.closest('.site-head')) { set(false); }
+  });
+  var mq = window.matchMedia('(min-width:901px)');
+  var wide = function () { if (mq.matches) { set(false); } };
+  if (mq.addEventListener) { mq.addEventListener('change', wide); } else if (mq.addListener) { mq.addListener(wide); }
+  window.addEventListener('resize', wide);
+})();

@@ -374,3 +374,12 @@ body.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
   .defs .row{grid-template-columns:1fr;gap:6px;padding:20px 0}
   .defs .k{font-size:16px}
 }
+
+/* ---------- header: language reachable at phone width, CTA in the menu ---------- */
+.nav .menu-cta{display:none}
+@media (max-width:900px){
+  .head-actions .lang{display:inline-flex;height:44px;padding:0 13px;font-size:13px}
+  .head-actions .btn-sm{display:none}
+  body.menu-open .nav a.lang-m{display:none}
+  body.menu-open .nav a.menu-cta{display:flex;justify-content:center;margin-top:18px;padding:15px 22px;border-bottom:0;font-size:16px}
+}
